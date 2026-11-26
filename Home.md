@@ -1,4 +1,4 @@
-trustwright is a Claude Code plugin that keeps your own dated record of how AI agents and their harnesses behave, product by product and version by version, and gives checklists that stop a wrong answer from being accepted. It has one skill, `trustwright`, and one standard-library script, `scripts/trust.py`. These pages describe version 0.1.1.
+trustwright is an agent plugin that keeps your own dated record of how AI agents and their harnesses behave, product by product and version by version, and gives checklists that stop a wrong answer from being accepted. It has one skill, `trustwright`, and one standard-library script, `scripts/trust.py`. These pages describe version 0.1.1.
 
 Vendor changelogs rarely say "the model now refuses more" or "it started claiming test runs it never made". trustwright keeps first-hand entries so you can tell.
 
