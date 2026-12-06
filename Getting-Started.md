@@ -1,3 +1,10 @@
+New to this? Do these in order, skipping any you already have.
+
+1. Python 3.9 or later. Skip if `python --version` prints 3.9 or later; otherwise see [Install Python](Install-Python).
+2. The plugin, as in [Install](#install) below. Nothing else is needed.
+
+Stuck? See [Troubleshooting](Troubleshooting).
+
 ## Install
 
 In Claude Code:

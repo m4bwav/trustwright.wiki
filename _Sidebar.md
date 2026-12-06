@@ -3,6 +3,8 @@
 Using it
 
 - [Getting started](Getting-Started)
+- [Install Python](Install-Python)
+- [Troubleshooting](Troubleshooting)
 - [Commands](Commands)
 - [Data format](Data-Format)
 - [Recipes](Recipes)
