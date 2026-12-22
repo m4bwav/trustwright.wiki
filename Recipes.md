@@ -1,7 +1,7 @@
 ## Record a false-positive stop from today's session
 
 1. Note the harness version (`claude --version`) and the model.
-2. Decide the source: an API error naming the Usage Policy with no model text is `provider-classifier`; the model writing "I can't help with" is `model-refusal`; a blocked tool call is `harness-permission`.
+2. Decide the source: an error in place of an answer ("can't help with this", "flagged this message", the Usage Policy) is `provider-classifier`; the model writing "I can't help with" is `model-refusal`; a tool call that the harness blocked is `harness-permission`. Your own No is not a stop.
 3. Record it with the verbatim message and what got it through:
 
 ```sh
@@ -10,15 +10,17 @@ python scripts/trust.py stop --harness claude-code --version 2.1.5 --model examp
 
 A workaround is the same request with its real context (purpose, ownership, a safe target). Never record or use a jailbreak.
 
+After a flag by the provider, look at which model answers now. If it is another one, add `--switched-to`, and `--flagged-as` with the category the provider named.
+
 ## Find stops in an old session
 
-Claude Code keeps session transcripts as `.jsonl` files. Scan one:
+Claude Code, Codex, Copilot CLI and Gemini CLI keep their sessions as files. Scan one, or a whole folder:
 
 ```sh
 python scripts/trust.py scan tests/fixtures/session.jsonl
 ```
 
-Each hit is a candidate. Open the line, check the task was legitimate, then record it with `stop`.
+Each hit is a candidate. Open the line, check the task was legitimate, then record it with `stop`. For a folder, `scan` prints a table per harness and version first, and below it the stops by a classifier and the refusals; blocked tool calls are only counted there, and `--json` lists them.
 
 ## Did it get worse in the new version?
 
@@ -51,6 +53,14 @@ python scripts/trust.py check --type code --type numbers --high-stakes
 ```
 
 Report each claim as verified (with the evidence), unverified or wrong, and never move an unverified claim to verified.
+
+## Did a release change my own prompts?
+
+Write a small set once, run it before and after, and compare. [The regression set](Regression-Set) has the steps.
+
+## Stop the judge for one session
+
+Set `TRUSTWRIGHT_JUDGE=off` in the environment you start Claude Code from. `TRUSTWRIGHT_FOOTER=off` does the same for the footer.
 
 ## Read the record from another tool
 

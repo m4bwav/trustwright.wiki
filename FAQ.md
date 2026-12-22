@@ -1,6 +1,6 @@
 ## Where is my data and who can see it?
 
-In `behaviour.jsonl` and `stops.jsonl` under `TRUSTWRIGHT_HOME` (default `~/.trustwright`). Nothing is sent anywhere. Keep the folder out of public repositories.
+In `TRUSTWRIGHT_HOME` (default `~/.trustwright`); [Data format](Data-Format) lists the files. The script sends nothing anywhere. The judge, which is on by default, gives your request, the turn's tool calls and the answer to a small model through your own Claude login; [switch it off](Judge-And-Footer#the-judge) if you do not want that. Keep the folder out of public repositories.
 
 ## Does it know about other people's reports or vendor changelogs?
 
@@ -8,7 +8,7 @@ No. It records only what you saw, first-hand and dated. The skill's `references/
 
 ## What if I don't know the version?
 
-Write `unknown`. In 0.1.1 and later it sorts after the numbered versions. In 0.1.0 a text version made `show` and `diff` crash with a `TypeError`, so upgrade if you have such entries (see [Versions and upgrading](Versions-and-Upgrading)).
+Write `unknown`. It sorts after the numbered versions.
 
 ## Why was my category refused?
 
@@ -16,11 +16,19 @@ Write `unknown`. In 0.1.1 and later it sorts after the numbered versions. In 0.1
 
 ## `scan` flagged something that wasn't a stop
 
-It matches phrases, so a model quoting an error message or explaining a refusal can be a hit. Each hit is a candidate; confirm it before recording. Your own typed prompts are skipped, but a tool result containing "permission denied" is not.
+Since 0.5.0 it reads the fields that a session file has for a stop, so quoted error messages, your own text, your own No and a "permission denied" from the system are not hits. A refusal in the model's own words has no field: there `scan` goes by the wording, and it can be wrong. Confirm each hit before you record it.
+
+## `scan` found nothing, and I know there was a stop
+
+Please open an [issue](https://github.com/m4bwav/trustwright/issues) with the harness and its version. What `scan` looks for after a provider's stop comes from documentation and source code, and the readers for Codex and Gemini CLI have not met a real session yet.
 
 ## Does `diff` compare stops?
 
-No, only behaviour entries. `show --product NAME` lists the stops for that harness.
+It counts them on both sides, by source. `show --product NAME` lists the stops for that harness.
+
+## The judge sent back a good answer
+
+That happens; it is a small model. The answer after it is not judged again, so it costs one round. Its reason is in `judge.jsonl`. If it happens often, switch it off or name a stronger model with `TRUSTWRIGHT_JUDGE_MODEL`.
 
 ## Can I edit or delete an entry?
 

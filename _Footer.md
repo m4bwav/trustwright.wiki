@@ -1,1 +1,1 @@
-This wiki describes trustwright 0.1.1 and was last updated on 2026-11-21. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/trustwright/issues). Source: [m4bwav/trustwright](https://github.com/m4bwav/trustwright).
+This wiki describes trustwright 0.5.0 and was last updated on 2026-12-22. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/trustwright/issues). Source: [m4bwav/trustwright](https://github.com/m4bwav/trustwright).

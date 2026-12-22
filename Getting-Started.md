@@ -15,7 +15,7 @@ In Claude Code:
 /plugin install trustwright@trustwright
 ```
 
-The script needs Python 3.9 or later and nothing else.
+The script needs Python 3.9 or later and nothing else. The plugin asks for its options when you enable it: whether a small model checks every answer, and whether each answer ends with what was verified. Both are on unless you say no; [The judge and the footer](Judge-And-Footer) says what they cost.
 
 ## Ask in plain words
 
@@ -28,11 +28,14 @@ The skill gets the exact version first (`claude --version`, `codex --version`, t
 
 ## Where the data goes
 
-Entries are appended to two files under `TRUSTWRIGHT_HOME`, which defaults to `~/.trustwright` and is created on first use:
+Entries are appended to files under `TRUSTWRIGHT_HOME`, which defaults to `~/.trustwright` and is created on first use:
 
+<!-- outputs: skip (a list of files) -->
 ```text
-behaviour.jsonl
-stops.jsonl
+behaviour.jsonl   what you logged
+stops.jsonl       stops and refusals
+judge.jsonl       one line per judged answer
+regress/          your prompt sets and their runs
 ```
 
 They are yours and private. Keep them out of public repositories; [Data format](Data-Format) has the fields.
