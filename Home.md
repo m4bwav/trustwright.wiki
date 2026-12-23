@@ -20,7 +20,7 @@ Not for Windows host quirks (quirkwright), context size (context-health) or whet
 
 - [Getting started](Getting-Started): install, first entries.
 - [Commands](Commands): each `trust.py` command in use, with real output.
-- [Command list](Command-List): every command of `trust.py` 0.5.0 with its options, from the tool's own help.
+- [Command list](Command-List): every command of `trust.py` 0.6.0 with its options, from the tool's own help.
 - [The judge and the footer](Judge-And-Footer): the two hooks, what they cost and how to switch them off.
 - [The regression set](Regression-Set): your own prompts, before and after a release.
 - [Data format](Data-Format): the data files, field by field, and how versions compare.

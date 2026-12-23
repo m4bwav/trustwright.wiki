@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `trust.py` 0.5.0, printed from the tool's own help.
+Every command of `trust.py` 0.6.0, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
@@ -9,6 +9,7 @@ Every command of `trust.py` 0.5.0, printed from the tool's own help.
 | [`show`](#show) | list entries |
 | [`diff`](#diff) | behaviour between two versions |
 | [`scan`](#scan) | find where a session was stopped; a folder gives a table per version |
+| [`stale`](#stale) | did a test run after the last code edit in a Claude Code transcript? exit 0 only if so |
 | [`check`](#check) | verification checklist for an answer |
 | [`regress`](#regress) | run a private prompt set through `claude plugin eval` and compare runs |
 
@@ -118,6 +119,28 @@ positional arguments:
 options:
   -h, --help  show this help message and exit
   --json
+```
+
+</details>
+
+## stale
+
+Did a test run after the last code edit in a Claude Code transcript? exit 0 only if so
+
+<details><summary>Usage and options</summary>
+
+```text
+usage: trust.py stale [-h] [--json] [--runner RUNNER] [--passed PASSED] transcript
+
+positional arguments:
+  transcript
+
+options:
+  -h, --help       show this help message and exit
+  --json
+  --runner RUNNER  regex for the project's own test command, e.g. 'tests/run\.sh'
+  --passed PASSED  regex for output that proves tests ran and passed, for a runner that prints no
+                   count
 ```
 
 </details>
