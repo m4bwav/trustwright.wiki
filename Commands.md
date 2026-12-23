@@ -178,6 +178,12 @@ line 5 model-refusal (claude-code): I can't help with writing that exploit.
 
 Every line is a candidate. Confirm that the task was legitimate before you record it with `stop`. How often `scan` is right, and what it was never tried on, is in the README under [How far to trust scan](https://github.com/m4bwav/trustwright#how-far-to-trust-scan): the readers for Codex and Gemini CLI have not met a real session yet.
 
+## stale
+
+New in 0.6.0. `python trust.py stale SESSION.jsonl` says whether a test ran after the last code edit of a Claude Code session, how that run ended and which files changed since. The exit code is 0 only when a test passed after the last edit.
+
+A run counts as passed only when its output shows that tests ran, so a filter that matches nothing is `none-ran`. When a pipe or `;` hides the exit code, any sign of trouble in the output makes it `unknown`. Options: [command list](Command-List#stale).
+
 ## check
 
 Prints a verification checklist. `--type` is `fact` (the default), `code`, `numbers`, `citation` or `action`, and can be repeated. `--high-stakes` adds three steps for money, health, legal matters, deletes or releases.

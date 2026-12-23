@@ -2,6 +2,7 @@
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.6.0 | 2026-12-23 | `stale`: did a test run after the last code edit of a session, how did it end, and which files changed since |
 | 0.5.0 | 2026-12-22 | `scan` reads the structure of session files from four harnesses, and folders. `stop --flagged-as` and `--switched-to`. The judge sees the whole turn. Versions sort by the rules of semver.org. `regress` shows a run that broke as ended without a grade |
 | 0.4.1 | 2026-12-22 | `check --type numbers` and a reference page test for tools that invent their numbers |
 | 0.4.0 | 2026-12-13 | the evidence footer: each answer ends with what was verified |
